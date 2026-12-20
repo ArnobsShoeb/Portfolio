@@ -2,44 +2,37 @@ import { Navbar, Nav, Container } from "react-bootstrap";
 import { Link, useLocation } from "react-router-dom";
 import "../styles/Navbar.css";
 
+const items = [
+  { path: "/", label: "Resume" },
+  { path: "/home", label: "Overview" },
+  { path: "/about", label: "Identity" },
+  { path: "/projects", label: "Projects" },
+  { path: "/contact", label: "Contact" },
+];
+
 export default function NavigationBar() {
-  const location = useLocation(); // get current route path
-
-  // Function to convert path to page name
-  const getPageName = (path) => {
-    switch (path) {
-      case "/":
-        return "Home";
-      case "/about":
-        return "About";
-      case "/resume":
-        return "Resume";
-      case "/projects":
-        return "Projects";
-      case "/contact":
-        return "Contact";
-      default:
-        return "";
-    }
-  };
-
-  const currentPage = getPageName(location.pathname);
+  const location = useLocation();
 
   return (
     <Navbar collapseOnSelect expand="lg" sticky="top" className="custom-navbar">
-      <Container>
-        <div className="head">
-          {currentPage}
+      <Container fluid="lg">
+        <div className="nav-status">
+          <span className="status-dot" />
+          <span>SM://SYSTEM</span>
         </div>
-
-        <Navbar.Toggle aria-controls="responsive-navbar-nav" />
-        <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto">
-            <Nav.Link as={Link} to="/">Home</Nav.Link>
-            <Nav.Link as={Link} to="/about">About</Nav.Link>
-            <Nav.Link as={Link} to="/resume">Resume</Nav.Link>
-            <Nav.Link as={Link} to="/projects">Projects</Nav.Link>
-            <Nav.Link as={Link} to="/contact">Contact</Nav.Link>
+        <Navbar.Toggle aria-controls="main-navigation" aria-label="Toggle navigation" />
+        <Navbar.Collapse id="main-navigation">
+          <Nav className="ms-auto nav-links">
+            {items.map((item) => (
+              <Nav.Link
+                key={item.path}
+                as={Link}
+                to={item.path}
+                className={location.pathname === item.path ? "active" : ""}
+              >
+                <span>/{item.label}</span>
+              </Nav.Link>
+            ))}
           </Nav>
         </Navbar.Collapse>
       </Container>

@@ -1,0 +1,181 @@
+.resume-dashboard {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  min-height: 650px;
+}
+
+.dashboard-tabs {
+  border-right: 1px solid rgba(149,255,180,.11);
+  background: rgba(5,8,10,.72);
+  padding: 18px 12px;
+}
+
+.dashboard-tabs button {
+  width: 100%;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: #89988f;
+  text-align: left;
+  padding: 10px 14px;
+  font: 700 12px "Cascadia Mono", Consolas, monospace;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.dashboard-tabs button span {
+  color: #59665e;
+  font-size: 9px;
+}
+
+.dashboard-tabs button:hover { color: #edf4ef; background: rgba(131,245,167,.025); }
+.dashboard-tabs button.active {
+  color: #edf4ef;
+  border-left-color: #83f5a7;
+  background: linear-gradient(90deg, rgba(131,245,167,.09), transparent);
+}
+.dashboard-tabs button.active span { color: #83f5a7; }
+
+.dashboard-content { min-width: 0; padding: 30px; }
+.dashboard-title {
+  height: 70px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(149,255,180,.10);
+  margin-bottom: 22px;
+}
+.dashboard-title span { color: #83f5a7; font: 700 9px "Cascadia Mono", monospace; letter-spacing: 1.2px; }
+.dashboard-title h2 { margin: 7px 0 0; font-size: 27px; line-height: 1; }
+.live-indicator { display: flex; align-items: center; gap: 8px; color: #748278; font: 9px "Cascadia Mono", monospace; }
+.live-indicator i { width: 6px; height: 6px; border-radius: 50%; background: #83f5a7; box-shadow: 0 0 10px #83f5a7; }
+
+.dashboard-grid { display: grid; gap: 14px; }
+.overview-grid { grid-template-columns: repeat(6, 1fr); }
+.dash-card, .job-card, .degree-card, .course-card, .research-main, .repository-card, .knowledge-card, .technical-card, .achievement-card {
+  border: 1px solid rgba(149,255,180,.11);
+  background: rgba(11,16,19,.78);
+  border-radius: 5px;
+}
+.card-label { display: flex; align-items: center; gap: 8px; color: #b9c5bd; font: 700 10px "Cascadia Mono", monospace; text-transform: uppercase; }
+.card-label span { width: 5px; height: 5px; background: #83f5a7; box-shadow: 0 0 8px #83f5a7; }
+
+.summary-card { grid-column: span 4; padding: 22px; }
+.summary-card p { color: #abb7af; line-height: 1.72; font-size: 13px; margin: 16px 0 0; }
+.status-card { grid-column: span 2; padding: 22px; }
+.focus-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+.focus-list span, .tag-row span { border: 1px solid rgba(131,245,167,.12); color: #bdc8c0; background: rgba(131,245,167,.035); padding: 7px 9px; border-radius: 3px; font: 10px "Cascadia Mono", monospace; }
+.metric-card { grid-column: span 2; min-height: 112px; display: flex; flex-direction: column; justify-content: center; padding: 18px; }
+.metric-card strong { color: #83f5a7; font-size: 32px; line-height: 1; }
+.metric-card span { color: #7f8d84; margin-top: 9px; font-size: 11px; }
+.platforms-card { grid-column: span 6; padding: 18px 22px; display: grid; grid-template-columns: 110px repeat(3, 1fr); align-items: center; }
+.platforms-card a { min-height: 54px; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid rgba(149,255,180,.08); padding-left: 18px; text-decoration: none; }
+.platforms-card a strong { color: #edf4ef; font-size: 12px; }
+.platforms-card a span { color: #718078; font-size: 10px; margin-top: 5px; }
+.platforms-card a:hover strong { color: #83f5a7; }
+
+.experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.job-card { position: relative; min-height: 300px; padding: 20px 20px 18px 52px; overflow: hidden; }
+.job-index { position: absolute; left: 0; top: 0; bottom: 0; width: 38px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); border-right: 1px solid rgba(149,255,180,.09); color: #83f5a7; background: rgba(131,245,167,.025); font: 700 9px "Cascadia Mono", monospace; }
+.job-card header { display: flex; justify-content: space-between; gap: 12px; }
+.job-card header h3 { margin: 0; font-size: 15px; }
+.job-card header p { margin: 5px 0 0; color: #83f5a7; font-size: 11px; }
+.job-card header > span { color: #7f8d84; white-space: nowrap; font: 9px "Cascadia Mono", monospace; }
+.job-place { color: #627068; font: 9px "Cascadia Mono", monospace; margin-top: 10px; }
+.job-summary { color: #b5c0b8; font-size: 12px; line-height: 1.55; }
+.job-card ul { min-height: 76px; margin: 10px 0; padding-left: 16px; color: #97a49c; font-size: 11px; line-height: 1.65; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag-row span { font-size: 8px; padding: 5px 6px; }
+
+.education-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(320px, 1.15fr); gap: 14px; }
+.degree-column { display: grid; gap: 10px; }
+.degree-card { min-height: 150px; padding: 20px; position: relative; }
+.degree-card.current { border-left: 2px solid #83f5a7; }
+.degree-year { color: #83f5a7; font: 700 9px "Cascadia Mono", monospace; }
+.degree-card h3 { max-width: 390px; margin: 12px 0 7px; font-size: 16px; }
+.degree-card p { color: #98a69e; margin: 0; font-size: 12px; }
+.degree-card.compact { min-height: 106px; }
+.degree-card.compact p strong { color: #83f5a7; display: block; margin-top: 8px; }
+.cgpa { position: absolute; right: 18px; bottom: 18px; color: #718078; font-size: 10px; }
+.cgpa strong { color: #83f5a7; font-size: 24px; }
+.course-card { max-height: 432px; overflow: hidden; padding: 20px; }
+.course-list { margin-top: 14px; }
+.course-list div { min-height: 36px; display: grid; grid-template-columns: 58px 1fr 42px; align-items: center; border-bottom: 1px solid rgba(149,255,180,.07); font-size: 10px; }
+.course-list span { color: #83f5a7; font-family: "Cascadia Mono", monospace; }
+.course-list strong { color: #aab6ae; font-weight: 500; }
+.course-list b { color: #83f5a7; text-align: right; }
+
+.research-layout { display: grid; gap: 14px; }
+.research-main { display: grid; grid-template-columns: 220px 1fr; min-height: 280px; overflow: hidden; }
+.research-image { min-height: 280px; border-right: 1px solid rgba(149,255,180,.10); }
+.research-image img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.7) contrast(1.05); }
+.research-copy { padding: 26px; }
+.research-copy h3 { max-width: 680px; margin: 18px 0 12px; font-size: 19px; line-height: 1.45; }
+.research-copy p { color: #98a69e; line-height: 1.7; font-size: 12px; }
+.repository-card { min-height: 120px; display: grid; grid-template-columns: 180px 1fr auto; align-items: center; gap: 20px; padding: 24px; text-decoration: none; }
+.repository-card span { color: #83f5a7; font: 700 9px "Cascadia Mono", monospace; }
+.repository-card strong { color: #edf4ef; }
+.repository-card b { color: #83f5a7; font: 9px "Cascadia Mono", monospace; }
+
+.skills-layout { display: grid; grid-template-columns: .95fr 1.05fr; gap: 14px; }
+.knowledge-card, .technical-card { padding: 20px; }
+.knowledge-grid { display: grid; gap: 7px; margin-top: 16px; }
+.knowledge-grid span { min-height: 42px; display: flex; align-items: center; border: 1px solid rgba(149,255,180,.08); color: #abb7af; background: rgba(255,255,255,.012); padding: 8px 12px; font-size: 11px; }
+.skill-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+.skill-list article { min-height: 82px; border: 1px solid rgba(149,255,180,.08); padding: 12px; }
+.skill-list h3 { margin: 0 0 7px; color: #83f5a7; font-size: 11px; }
+.skill-list p { margin: 0; color: #98a69e; font-size: 9px; line-height: 1.55; }
+
+.achievement-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.achievement-card { overflow: hidden; }
+.achievement-photo { height: 180px; position: relative; border-bottom: 1px solid rgba(149,255,180,.10); }
+.achievement-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72) contrast(1.04); }
+.achievement-photo span { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; display: grid; place-items: center; background: #080b0e; color: #83f5a7; border: 1px solid rgba(131,245,167,.25); font: 700 9px "Cascadia Mono", monospace; }
+.achievement-copy { min-height: 150px; padding: 16px; }
+.achievement-copy b { color: #83f5a7; font: 700 9px "Cascadia Mono", monospace; text-transform: uppercase; }
+.achievement-copy h3 { margin: 10px 0 8px; font-size: 13px; line-height: 1.45; }
+.achievement-copy p { color: #7f8d84; font-size: 10px; }
+
+@media (max-width: 1050px) {
+  .resume-dashboard { grid-template-columns: 170px minmax(0,1fr); }
+  .dashboard-content { padding: 22px; }
+  .achievement-grid { grid-template-columns: repeat(2, 1fr); }
+  .education-layout { grid-template-columns: 1fr; }
+  .course-card { max-height: none; }
+}
+
+@media (max-width: 760px) {
+  .resume-dashboard { grid-template-columns: 1fr; }
+  .dashboard-tabs { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(149,255,180,.11); padding: 8px; }
+  .dashboard-tabs button { min-width: 130px; min-height: 48px; border-left: 0; border-bottom: 2px solid transparent; }
+  .dashboard-tabs button.active { border-bottom-color: #83f5a7; }
+  .dashboard-content { padding: 18px 14px 28px; }
+  .dashboard-title { height: 62px; }
+  .dashboard-title h2 { font-size: 22px; }
+  .live-indicator { display: none; }
+  .overview-grid { grid-template-columns: repeat(2, 1fr); }
+  .summary-card, .status-card, .platforms-card { grid-column: span 2; }
+  .metric-card { grid-column: span 1; }
+  .platforms-card { grid-template-columns: 1fr; gap: 8px; }
+  .platforms-card a { border-left: 0; border-top: 1px solid rgba(149,255,180,.08); padding-left: 0; }
+  .experience-grid, .skills-layout, .education-layout { grid-template-columns: 1fr; }
+  .job-card { min-height: 0; }
+  .job-card header { flex-direction: column; }
+  .research-main { grid-template-columns: 1fr; }
+  .research-image { min-height: 220px; height: 220px; border-right: 0; border-bottom: 1px solid rgba(149,255,180,.10); }
+  .repository-card { grid-template-columns: 1fr; gap: 8px; }
+  .achievement-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .summary-card, .status-card, .platforms-card { grid-column: span 2; }
+  .metric-card { min-height: 96px; }
+  .skill-list { grid-template-columns: 1fr; }
+  .achievement-grid { grid-template-columns: 1fr; }
+  .achievement-photo { height: 210px; }
+  .course-list div { grid-template-columns: 48px 1fr 38px; }
+}

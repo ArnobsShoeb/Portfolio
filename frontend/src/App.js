@@ -6,27 +6,27 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
-import Resume from "./pages/Resume";
+import ResumeDashboard from "./pages/ResumeDashboard";
 
-function App(){
+function App() {
   return (
     <Router>
-      <Header />
-      <div>
+      <div className="app-shell">
         <NavigationBar />
-      
+        <div className="portfolio-frame">
+          <Header />
+          <main className="app-main cyber-panel">
+          <Routes>
+            <Route path="/" element={<ResumeDashboard />} />
+            <Route path="/home" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+          </main>
+        </div>
+        <Footer />
       </div>
-      <div>
-        <Routes>
-        <Route path="/home" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/" element={<Resume />} />
-      </Routes>
-      </div>
-      
-      <Footer />
     </Router>
   );
 }

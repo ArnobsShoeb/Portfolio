@@ -1,56 +1,37 @@
 import profilePic from "../assets/images/IMG_8622.jpg";
-import '../styles/Header.css';
-
-// Import Font Awesome components
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLinkedin, faGithub } from '@fortawesome/free-brands-svg-icons'; // Import specific brand icons
+import "../styles/Header.css";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faLinkedin, faGithub } from "@fortawesome/free-brands-svg-icons";
 
 export default function Header() {
-  // Replace these with your actual links
-  const linkedInUrl = "https://www.linkedin.com/in/shoebmahfuz";
-  const githubUrl = "https://github.com/ArnobsShoeb";
-
   return (
-    <section className="hero-section d-flex align-items-center text-light ">
-      <div className="d-flex hero-content align-items-center ">
-        
-        {/* Profile Circle on the left */}
+    <header className="hero-section">
+      <div className="hero-grid">
         <div className="profile-circle" data-aos="fade-right">
+          <span className="profile-index">01</span>
           <img src={profilePic} alt="Shoeb Mahfuz" />
+          <span className="profile-ring" />
         </div>
 
-        {/* Text content */}
         <div className="hero-text" data-aos="fade-left">
-          
-          {/* New div for name and icons */}
-          <div className="name-and-icons">
-            <h1 className="im">
-              Hi, I’m <span className="name">Shoeb Mahfuz</span>
-            </h1>
-            <div className="social-icons">
-                <a href={githubUrl} target="_blank" rel="noopener noreferrer">
-                    <FontAwesomeIcon icon={faGithub} className="icon-github" />
-                </a>
-                <a href={linkedInUrl} target="_blank" rel="noopener noreferrer">
-                    <FontAwesomeIcon icon={faLinkedin} className="icon-linkedin" />
-                </a>
-            </div>
+          <p className="hero-kicker"><span>●</span> AVAILABLE FOR OPPORTUNITIES</p>
+          <h1>SHOEB <strong>MAHFUZ</strong></h1>
+          <p className="hero-role">Network &amp; Cybersecurity Enthusiast <b>/</b> Software Developer</p>
+          <div className="hero-meta">
+            <a href="mailto:arnobshoeb@gmail.com">arnobshoeb@gmail.com</a>
+            <span>+880 1737208993</span>
           </div>
-          {/* End of new div */}
-
-          <p className="lead">
-            Network and Cybersecurity Enthusiast <b>-</b> Software Developer
-          </p>
-          <p className="mail">
-            📧 arnobshoeb@gmail.com
-          </p>
-          <p className="mail">
-            📞 +880 1737208993
-          </p>
-          
         </div>
 
+        <div className="hero-links">
+          <a href="https://github.com/ArnobsShoeb" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <FontAwesomeIcon icon={faGithub} />
+          </a>
+          <a href="https://www.linkedin.com/in/shoebmahfuz" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <FontAwesomeIcon icon={faLinkedin} />
+          </a>
+        </div>
       </div>
-    </section>
+    </header>
   );
 }

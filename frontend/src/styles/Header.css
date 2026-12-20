@@ -1,144 +1,140 @@
 .hero-section {
-  height: 50vh;
+  min-height: 330px;
+  width: min(1180px, calc(100% - 48px));
+  margin: 38px auto 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background-color: #fbf9f1;
-  color: #fff;
-  margin: 80px 200px 30px 200px;
-  border-radius: 20px;
-}
-
-.hero-content {
-  display: flex;
-  align-items: center;
-  gap: 2rem; /* space between image and text */
-  flex-wrap: wrap;
-}
-
-/* Profile circle */
-.profile-circle {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
+  border: 1px solid rgba(149, 255, 180, 0.14);
+  border-bottom: 0;
+  background:
+    linear-gradient(90deg, rgba(131,245,167,.04) 1px, transparent 1px),
+    radial-gradient(circle at 18% 50%, rgba(131,245,167,.09), transparent 15rem),
+    #080b0e;
+  background-size: 56px 56px, auto, auto;
+  position: relative;
   overflow: hidden;
-  border: 3px solid #FFD700;
-  flex-shrink: 0;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  right: 5%;
+  bottom: 0;
+  width: 180px;
+  height: 2px;
+  background: #83f5a7;
+  box-shadow: 0 0 18px #83f5a7;
+}
+
+.hero-grid {
+  width: 100%;
+  padding: 48px 64px;
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  gap: 36px;
+}
+
+.profile-circle {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  border: 1px solid rgba(131,245,167,.5);
+  position: relative;
+  padding: 8px;
 }
 
 .profile-circle img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
+  border-radius: 50%;
+  filter: grayscale(15%) contrast(1.08);
 }
 
-/* Text content */
+.profile-ring {
+  position: absolute;
+  inset: -10px;
+  border: 1px dashed rgba(131,245,167,.28);
+  border-radius: 50%;
+  animation: profile-spin 28s linear infinite;
+}
+
+.profile-index {
+  position: absolute;
+  right: -18px;
+  top: 18px;
+  z-index: 2;
+  font: 700 11px/1 "Cascadia Mono", monospace;
+  color: #83f5a7;
+  background: #080b0e;
+  border: 1px solid rgba(131,245,167,.35);
+  padding: 6px;
+}
+
+.hero-kicker {
+  margin: 0 0 10px;
+  color: #98a69e;
+  font: 700 11px/1.2 "Cascadia Mono", monospace;
+  letter-spacing: 1.5px;
+}
+
+.hero-kicker span { color: #83f5a7; text-shadow: 0 0 12px #83f5a7; }
+
 .hero-text h1 {
-  font-size: 2.5rem;
+  margin: 0;
+  color: #edf4ef;
+  font-size: clamp(42px, 5.5vw, 78px);
+  line-height: .92;
+  font-weight: 850;
+  letter-spacing: 0;
 }
 
-.hero-text .name {
-  color: #FFD700;
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+.hero-text h1 strong { color: #83f5a7; font-weight: 850; }
+
+.hero-role {
+  margin: 18px 0 12px;
+  color: #b9c5bd;
+  font-size: 15px;
 }
 
-.hero-text h1.im {
-  font-size: 2.5rem;
-  color: #000; /* black text */
-  margin: 0; /* Remove default margin from H1 */
+.hero-role b { color: #83f5a7; margin: 0 8px; }
+
+.hero-meta { display: flex; gap: 22px; color: #98a69e; font: 12px "Cascadia Mono", monospace; }
+.hero-meta a { color: #98a69e; text-decoration: none; }
+.hero-meta a:hover { color: #83f5a7; }
+
+.hero-links { display: flex; flex-direction: column; gap: 10px; }
+.hero-links a {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #edf4ef;
+  border: 1px solid rgba(149,255,180,.16);
+  text-decoration: none;
+  transition: .25s ease;
+}
+.hero-links a:hover { color: #83f5a7; border-color: #83f5a7; box-shadow: 0 0 18px rgba(131,245,167,.12); }
+
+@keyframes profile-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .hero-section { width: calc(100% - 28px); margin-top: 14px; }
+  .hero-grid { grid-template-columns: 130px 1fr; padding: 38px 28px; }
+  .profile-circle { width: 126px; height: 126px; }
+  .hero-links { display: none; }
 }
 
-.hero-text .name {
-  color: #f49f00; /* golden name */
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
-}
-
-.hero-section .hero-text .lead {
-    color: #000;
-}
-.hero-section .hero-text .mail {
-    color: #000;
-}
-
-/* --- New Styles for Name and Icons --- */
-
-/* Container to align name and icons horizontally */
-.name-and-icons {
-    display: flex;
-    align-items: center; /* Vertically center the text and icons */
-    gap: 15px; /* Space between the name and the icon container */
-    margin-bottom: 5px; /* Adjust spacing above the lead paragraph */
-}
-
-/* Container for social icons */
-.social-icons {
-    display: flex;
-    gap: 10px; /* Space between the two icons */
-    font-size: 1.5rem; /* Adjust icon size */
-}
-
-/* Base style for icon links */
-.social-icons a {
-    color: #333; /* Default icon color (dark grey) */
-    transition: color 0.3s ease; /* Smooth color change on hover */
-}
-
-/* Hover style for LinkedIn icon */
-.social-icons .icon-linkedin:hover {
-    color: #0077B5; /* LinkedIn primary color */
-}
-
-/* Hover style for GitHub icon */
-.social-icons .icon-github:hover {
-    color: #000; /* Black for GitHub */
-}
-
-/* Responsive styles */
-@media (max-width: 768px) {
-    .hero-section {
-        height: auto;
-        margin: 80px 20px 30px 20px;
-        padding: 20px;
-    }
-    .hero-content {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
-    }
-    .profile-circle {
-        width: 120px;
-        height: 120px;
-    }
-    .hero-text h1 {
-        font-size: 2rem;
-    }
-    .hero-text h1.im {
-        font-size: 2rem;
-    }
-    .name-and-icons {
-        justify-content: center;
-    }
-    .social-icons {
-        font-size: 1.2rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .hero-section {
-        margin: 60px 10px 20px 10px;
-        padding: 15px;
-    }
-    .hero-text h1 {
-        font-size: 1.5rem;
-    }
-    .hero-text h1.im {
-        font-size: 1.5rem;
-    }
-    .profile-circle {
-        width: 100px;
-        height: 100px;
-    }
-    .social-icons {
-        font-size: 1rem;
-    }
+@media (max-width: 600px) {
+  .hero-section { min-height: 0; }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 22px; padding: 34px 14px; }
+  .profile-circle { width: 118px; height: 118px; margin: auto; }
+  .profile-index { right: -12px; }
+  .hero-text { min-width: 0; }
+  .hero-text h1 { font-size: 34px; line-height: 1; }
+  .hero-role { line-height: 1.6; }
+  .hero-meta { flex-direction: column; gap: 8px; max-width: 100%; }
+  .hero-meta a, .hero-meta span { max-width: 100%; overflow-wrap: anywhere; }
 }
