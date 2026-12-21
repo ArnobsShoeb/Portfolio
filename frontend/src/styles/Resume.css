@@ -1,405 +1,84 @@
-@font-face {
-  font-family: 'Corporate S Light SC';
-  src: url('../assets/fonts/Corporate S Light Regular.otf') format('opentype');
-  font-style: normal;
-  
-}
-@font-face {
-  font-family: 'Corporate S Bold SC';
-  src: url('../assets/fonts/Corporate S Bold.otf') format('opentype');
-  font-style: normal;
-  
+.resume-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: calc(100vh - 160px);
+  padding: 32px;
 }
 
-
-.bodddy{
-    margin: 0px 200px 0px 200px !important;
-    background-color: #fbf9f1;
-    padding: 50px 50px 50px 50px ;
-    border-radius: 0px 0px 20px 20px;
-    font-family: 'Corporate S Light SC',sans-serif;
-}
-
-/* Timeline Sections */
-.timeline {
-  margin-bottom: 50px;
-  
-}
-
-.title-wrapper {
-  display: inline-flex; /* makes width fit content */
+.resume-toolbar {
+  display: flex;
   align-items: center;
-  margin-bottom: 20px;
-  background-color: #fffdfd;
-  padding: 5px 10px 0px 5px; /* add some space inside */
-  border-radius: 10px;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.resume-toolbar h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.resume-eyebrow {
+  margin: 0 0 6px;
+  color: var(--green);
+  font: 12px "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 1.5px;
+}
+
+.resume-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--green);
+  border-radius: 3px;
+  background: rgba(131, 245, 167, 0.08);
+  color: var(--green);
+  font: 13px "Cascadia Mono", Consolas, monospace;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.resume-download:hover,
+.resume-download:focus-visible {
+  background: var(--green);
+  color: #071009;
+}
+
+.resume-viewer {
+  min-height: 0;
+}
+
+.resume-pdf-page {
+  margin: 0 auto 20px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+}
+
+.resume-message {
+  color: var(--muted);
   text-align: center;
-  border-style:dotted;
-  font-weight:bold;
-  font-family: 'Corporate S Bold SC' !important;
-}
-.icon-box {
-  font-size: 24px;
-  margin-right: 10px;
 }
 
-.article-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-/* Experience Section */
-.experience-section {
-  position: relative;
-  margin-left: 30px;
-  border-left: 3px solid #ccc;
-  padding-left: 20px;
-}
-
-.experience-entry {
-  position: relative;
-  margin-bottom: 40px;
-}
-
-.experience-entry::before {
-  content: "";
-  position: absolute;
-  left: -33px;
-  top: 6px;
-  height: 14px;
-  width: 14px;
-  background: linear-gradient(135deg, #eab308, #facc15);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px #fff;
-  border: 2px solid #eab308;
-}
-
-.position-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.position-header h4 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  background-color: #4ade80 !important;
-  
-}
-
-.position-header span {
-  font-weight: 500;
-  color: #f59e0b;
-}
-
-.experience-entry strong {
+.resume-pdf-page canvas {
   display: block;
-  margin: 5px 0;
-  font-size: 16px;
-  font-weight: bold;
 }
 
-.experience-entry p {
-  margin: 5px 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.promotion-track {
-  margin-top: 10px;
-  border-left: 2px solid #ddd;
-  margin-left: 10px;
-  padding-left: 15px;
-  position: relative;
-}
-
-.promotion-step {
-  position: relative;
-  margin-bottom: 12px;
-}
-
-.promotion-step::before {
-  content: "";
-  position: absolute;
-  top: 4px;
-  left: -16px;
-  height: 10px;
-  width: 10px;
-  background-color: #4ade80;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  box-shadow: 0 0 0 1px #ccc;
-}
-
-.promotion-step.current::before {
-  background-color: #f59e0b;
-}
-
-.promotion-step span {
-  font-weight: bold;
-}
-
-.promotion-step small {
-  color: #555;
-}
-
-/* Research Experience */
-.research-flex {
-  display: flex;
-  margin-bottom: 30px;
-}
-
-.icon-box-research {
-  font-size: 20px;
-  margin-right: 10px;
-}
-
-.left-order img {
-  width: 100%;
-  height: auto;
-  margin-right: 15px;
-}
-
-.right-order h4 {
-  margin: 0;
-}
-
-.timeline-text {
-  margin-top: 5px;
-}
-
-/* Education Tables */
-table {
-  border-collapse: collapse;
-  width: 100%;
-}
-
-table td {
-  padding: 5px 10px;
-}
-
-/* Responsive Courses Grid */
-.courses-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 15px;
-  margin-top: 15px;
-}
-
-.course-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 15px;
-  background-color: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-  transition: all 0.3s ease;
-}
-
-.course-item:hover {
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  transform: translateY(-2px);
-}
-
-.course-name {
-  font-size: 14px;
-  color: #333;
-  flex: 1;
-}
-
-.course-name strong {
-  color: #2d3748;
-}
-
-.course-grade {
-  font-weight: bold;
-  color: #4ade80;
-  font-size: 14px;
-  background-color: #f0f9f0;
-  padding: 4px 8px;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-
-/* Responsive tweaks */
-@media (max-width: 768px) {
-  .courses-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
+@media (max-width: 600px) {
+  .resume-page {
+    min-height: calc(100vh - 130px);
+    padding: 24px 18px;
   }
 
-  .course-item {
-    padding: 10px 12px;
-    flex-direction: column;
+  .resume-toolbar {
     align-items: flex-start;
-    gap: 8px;
   }
 
-  .course-name {
-    font-size: 13px;
-    line-height: 1.4;
-  }
-
-  .course-grade {
-    align-self: flex-end;
-    font-size: 13px;
-  }
-
-  .research-flex {
-    flex-direction: column;
-  }
-
-  .left-order img {
-    margin-bottom: 10px;
-    max-width: 100%;
-    height: auto;
-  }
-  .bodddy {
-    margin: 0px 20px 0px 20px !important;
-    padding: 30px 20px;
-  }
-  .experience-section {
-    margin-left: 20px;
-  }
-  .position-header h4 {
-    font-size: 14px;
-  }
-  .experience-entry strong {
-    font-size: 15px;
-  }
-  .experience-entry p {
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 480px) {
-  .left-order img {
-    max-width: 100%;
-    height: auto;
-  }
-  .bodddy {
-    margin: 0px 10px 0px 10px !important;
-    padding: 20px 10px;
-  }
-  .experience-section {
-    margin-left: 15px;
-  }
-  .position-header h4 {
-    font-size: 13px;
-  }
-  .experience-entry strong {
-    font-size: 14px;
-  }
-  .experience-entry p {
-    font-size: 13px;
-  }
-}
-.bullet-list {
-  list-style-type: disc; /* standard bullets */
-  padding-left: 20px;
-}
-
-.bullet-item {
-  font-size: 18px; /* increase font size */
-  margin-bottom: 8px;
-  margin-left: 30px;
-  font-weight: bold;
-}
-#thesispic {
-  width: 200px;   /* adjust as needed */
-  height: auto;   /* maintain aspect ratio */
-  border-radius: 10px; /* optional, for rounded corners */
-  margin-right: 200px !important;
-}
-.achievement-list {
-  list-style-type: none;
-  padding-left: 0;
-  margin-left: 0;
-}
-
-.achievement-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #ffffff;
-  padding: 15px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  border: 1px solid #ddd;
-}
-
-.achievement-text {
-  flex: 1;
-  padding-right: 20px;
-}
-
-.achievement-title {
-  font-size: 18px;
-  font-weight: bold;
-  margin: 0;
-}
-
-.achievement-sub {
-  margin: 5px 0 0 0;
-  color: #666;
-  font-size: 15px;
-}
-
-/* Image container */
-.achievement-img-box {
-  width: 500px;    /* same size for all */
-  height: 500px;
-  border-radius: 10px;
-  overflow: hidden;
-  flex-shrink: 0;
-  border: 2px solid #ccc;
-}
-
-/* Actual image */
-.achievement-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* makes all images perfectly square */
-}
-
-/* Responsive styles for achievements */
-@media (max-width: 768px) {
-  .achievement-item {
-    flex-direction: column;
-    text-align: center;
-  }
-  .achievement-text {
-    padding-right: 0;
-    margin-bottom: 15px;
-  }
-  .achievement-img-box {
-    width: 200px;
-    height: 200px;
-  }
-  .achievement-title {
-    font-size: 16px;
-  }
-  .achievement-sub {
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 480px) {
-  .achievement-item {
-    padding: 10px;
-  }
-  .achievement-img-box {
-    width: 150px;
-    height: 150px;
-  }
-  .achievement-title {
-    font-size: 14px;
-  }
-  .achievement-sub {
-    font-size: 13px;
+  .resume-download {
+    padding: 0 12px;
+    font-size: 12px;
   }
 }
