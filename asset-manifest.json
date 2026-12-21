@@ -1,22 +1,34 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.fcacf500.css",
-    "main.js": "/Portfolio/static/js/main.140f681f.js",
+    "main.css": "/Portfolio/static/css/main.087ba77b.css",
+    "main.js": "/Portfolio/static/js/main.4384768d.js",
     "static/js/453.d7446e4a.chunk.js": "/Portfolio/static/js/453.d7446e4a.chunk.js",
     "static/media/soccerbot.jpg": "/Portfolio/static/media/soccerbot.0818758d87e8b115b78d.jpg",
     "static/media/IMG_8622.jpg": "/Portfolio/static/media/IMG_8622.92d9a424067aa55ac495.jpg",
     "static/media/ic5.jpg": "/Portfolio/static/media/ic5.211be8fc2b8a7ecc0113.jpg",
     "static/media/urc.jpg": "/Portfolio/static/media/urc.13d731120863f8d891f9.jpg",
     "static/media/thesis.jpg": "/Portfolio/static/media/thesis.af53706a7686ae9fbe86.jpg",
+    "static/media/ITNjpg.jpg": "/Portfolio/static/media/ITNjpg.a75522e2f4a642e20717.jpg",
+    "static/media/SRWE.jpg": "/Portfolio/static/media/SRWE.a5bdc52e7ec55046a7c9.jpg",
+    "static/media/ec counsil.jpg": "/Portfolio/static/media/ec counsil.169d324a0870e7c4f9be.jpg",
+    "static/media/ENSA.jpg": "/Portfolio/static/media/ENSA.6cd49b6c5dedf665126d.jpg",
+    "static/media/cantonmentpublic.jpg": "/Portfolio/static/media/cantonmentpublic.063bea6fa8fe28b1ba2e.jpg",
     "static/media/Corporate S Light Regular.otf": "/Portfolio/static/media/Corporate S Light Regular.cbf000ec014e7011298a.otf",
+    "static/media/Uni of Dhaka.jpg": "/Portfolio/static/media/Uni of Dhaka.5f086969ed44583fee2d.jpg",
     "static/media/ccna.jpg": "/Portfolio/static/media/ccna.af2493598be40522df34.jpg",
+    "static/media/bracuniversity.jpg": "/Portfolio/static/media/bracuniversity.adfbf61cb98c97eb0bc3.jpg",
+    "static/media/Robotics club.jpg": "/Portfolio/static/media/Robotics club.5631f3d911a4e76351c3.jpg",
+    "static/media/bracu_mongol_tori_logo.jpg": "/Portfolio/static/media/bracu_mongol_tori_logo.140a69c53fe56c02bb2c.jpg",
+    "static/media/akash_digital_tv_logo.jpg": "/Portfolio/static/media/akash_digital_tv_logo.89d3f4bd36f9bd6aef69.jpg",
+    "static/media/fiberathomelimited_logo.jpg": "/Portfolio/static/media/fiberathomelimited_logo.c6476d7147e7a34237d8.jpg",
+    "static/media/bitencryptit.jpg": "/Portfolio/static/media/bitencryptit.ada0198e1f98f9975359.jpg",
     "index.html": "/Portfolio/index.html",
-    "main.fcacf500.css.map": "/Portfolio/static/css/main.fcacf500.css.map",
-    "main.140f681f.js.map": "/Portfolio/static/js/main.140f681f.js.map",
+    "main.087ba77b.css.map": "/Portfolio/static/css/main.087ba77b.css.map",
+    "main.4384768d.js.map": "/Portfolio/static/js/main.4384768d.js.map",
     "453.d7446e4a.chunk.js.map": "/Portfolio/static/js/453.d7446e4a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.fcacf500.css",
-    "static/js/main.140f681f.js"
+    "static/css/main.087ba77b.css",
+    "static/js/main.4384768d.js"
   ]
 }
