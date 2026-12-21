@@ -32,7 +32,7 @@ function App() {
     const resizeCanvas = () => {
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
       const pageWidth = appShell.clientWidth;
-      pageHeight = Math.max(appShell.scrollHeight, window.innerHeight);
+      pageHeight = Math.max(appShell.clientHeight, window.innerHeight);
       canvas.width = pageWidth * pixelRatio;
       canvas.height = pageHeight * pixelRatio;
       canvas.style.height = `${pageHeight}px`;
