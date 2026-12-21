@@ -66,7 +66,7 @@
   right: -18px;
   top: 18px;
   z-index: 2;
-  font: 700 11px/1 "Cascadia Mono", monospace;
+  font: 700 12px/1 "Cascadia Mono", monospace;
   color: #83f5a7;
   background: #080b0e;
   border: 1px solid rgba(131,245,167,.35);
@@ -76,7 +76,7 @@
 .hero-kicker {
   margin: 0 0 10px;
   color: #98a69e;
-  font: 700 11px/1.2 "Cascadia Mono", monospace;
+  font: 700 13px/1.2 "Cascadia Mono", monospace;
   letter-spacing: 1.5px;
 }
 
@@ -96,12 +96,12 @@
 .hero-role {
   margin: 18px 0 12px;
   color: #b9c5bd;
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .hero-role b { color: #83f5a7; margin: 0 8px; }
 
-.hero-meta { display: flex; gap: 22px; color: #98a69e; font: 12px "Cascadia Mono", monospace; }
+.hero-meta { display: flex; gap: 22px; color: #98a69e; font: 14px "Cascadia Mono", monospace; }
 .hero-meta a { color: #98a69e; text-decoration: none; }
 .hero-meta a:hover { color: #83f5a7; }
 

@@ -58,14 +58,7 @@ export default function Resume() {
             <h4 className="h4">Professional Summary</h4>
           </div>
           <p className="timeline-text">
-            Cybersecurity and Networking professional with a solid foundation in network infrastructure, security principles, and
-            enterprise network operations. Skilled in routing, switching, network monitoring, and maintaining secure network
-            environments. Knowledgeable in network troubleshooting, access control, system hardening, and implementing
-            cybersecurity best practices to protect organizational systems and data. Experienced in identifying potential
-            vulnerabilities, resolving network and security issues, and ensuring reliable connectivity across enterprise
-            environments. Also proficient in software development with expertise in full-stack web development using MERN stack technologies,
-            experienced in building responsive web applications, implementing RESTful APIs, and working with modern
-            development tools and frameworks to deliver high-quality software solutions. Dedicated to continuous learning and contributing to secure, scalable, and efficient IT infrastructures.
+            Cybersecurity and Networking professional with a solid foundation in network infrastructure, security principles, and enterprise network operations. Skilled in routing, switching, network monitoring, and maintaining secure network environments. Knowledgeable in network troubleshooting, access control, system hardening, and implementing cybersecurity best practices to protect organizational systems and data. Experienced in identifying potential vulnerabilities, resolving network and security issues, and ensuring reliable connectivity across enterprise environments. Dedicated to continuous learning and contributing to secure, scalable, and efficient IT infrastructures.
           </p>
         </section>
 

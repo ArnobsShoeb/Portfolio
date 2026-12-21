@@ -15,7 +15,7 @@
   align-items: center;
   gap: 9px;
   color: #98a69e;
-  font: 700 11px "Cascadia Mono", monospace;
+  font: 700 13px "Cascadia Mono", monospace;
   letter-spacing: 1px;
 }
 
@@ -31,7 +31,7 @@
 
 .custom-navbar .nav-link {
   color: #98a69e !important;
-  font: 700 12px "Cascadia Mono", monospace;
+  font: 700 14px "Cascadia Mono", monospace;
   padding: 12px 13px !important;
   border-bottom: 1px solid transparent;
   transition: .2s ease;
@@ -56,7 +56,7 @@
   justify-content: space-between;
   color: #6f7d74;
   border-top: 1px solid rgba(149,255,180,.08);
-  font: 10px "Cascadia Mono", monospace;
+  font: 12px "Cascadia Mono", monospace;
   letter-spacing: 1px;
 }
 
@@ -71,6 +71,6 @@
 
 @media (max-width: 600px) {
   .custom-navbar { min-height: 58px; }
-  .nav-status { font-size: 9px; }
-  .site-footer { font-size: 8px; }
+  .nav-status { font-size: 11px; }
+  .site-footer { font-size: 10px; }
 }

@@ -16,7 +16,7 @@ export default function Header() {
         <div className="hero-text" data-aos="fade-left">
           <p className="hero-kicker"><span>●</span> AVAILABLE FOR OPPORTUNITIES</p>
           <h1>SHOEB <strong>MAHFUZ</strong></h1>
-          <p className="hero-role">Network &amp; Cybersecurity Enthusiast <b>/</b> Software Developer</p>
+          <p className="hero-role">Network &amp; Cybersecurity Engineer</p>
           <div className="hero-meta">
             <a href="mailto:arnobshoeb@gmail.com">arnobshoeb@gmail.com</a>
             <span>+880 1737208993</span>

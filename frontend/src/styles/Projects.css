@@ -15,7 +15,7 @@
 .projects-heading p {
   margin: 0 0 8px;
   color: #83f5a7;
-  font: 700 10px "Cascadia Mono", monospace;
+  font: 700 12px "Cascadia Mono", monospace;
   letter-spacing: 1.5px;
 }
 
@@ -27,7 +27,7 @@
 
 .projects-heading > span {
   color: #98a69e;
-  font: 11px "Cascadia Mono", monospace;
+  font: 13px "Cascadia Mono", monospace;
 }
 
 .projects-grid { row-gap: 20px; }
@@ -61,7 +61,7 @@
   right: 14px;
   top: 12px;
   color: #83f5a7;
-  font: 700 11px "Cascadia Mono", monospace;
+  font: 700 13px "Cascadia Mono", monospace;
 }
 
 .project-grid {
@@ -80,10 +80,10 @@
 }
 
 .project-content { padding: 22px; }
-.project-content p { margin: 0 0 10px; color: #83f5a7; font: 700 9px "Cascadia Mono", monospace; letter-spacing: 1px; }
-.project-content h3 { margin: 0 0 8px; font-size: 20px; }
-.project-content > span { color: #98a69e; font-size: 13px; }
-.project-status { display: flex; align-items: center; gap: 7px; margin-top: 18px; color: #6f7d74; font: 9px "Cascadia Mono", monospace; }
+.project-content p { margin: 0 0 10px; color: #83f5a7; font: 700 11px "Cascadia Mono", monospace; letter-spacing: 1px; }
+.project-content h3 { margin: 0 0 8px; font-size: 22px; }
+.project-content > span { color: #98a69e; font-size: 15px; }
+.project-status { display: flex; align-items: center; gap: 7px; margin-top: 18px; color: #6f7d74; font: 11px "Cascadia Mono", monospace; }
 .project-status i { width: 5px; height: 5px; border-radius: 50%; background: #83f5a7; }
 
 @media (max-width: 768px) {

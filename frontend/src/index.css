@@ -24,6 +24,7 @@ body {
     var(--void);
   background-size: auto, 42px 42px, 42px 42px, auto;
   font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -40,14 +41,23 @@ body::before {
 ::selection { background: var(--green); color: #071009; }
 a { color: var(--green); }
 code, pre { font-family: "Cascadia Mono", Consolas, monospace; }
-.app-shell { min-height: 100vh; }
+.app-shell { position: relative; isolation: isolate; min-height: 100vh; }
+.matrix-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  opacity: .36;
+  pointer-events: none;
+}
 .app-main { width: min(1180px, calc(100% - 48px)); margin: 0 auto 64px; }
 .cyber-panel { border: 1px solid var(--line); background: var(--panel); box-shadow: 0 18px 60px rgba(0,0,0,.32); backdrop-filter: blur(14px); }
 
 .site-footer {
   width: min(1180px, calc(100% - 48px)); margin: -64px auto 0; height: 64px;
   display: flex; align-items: center; justify-content: space-between; color: #6f7d74;
-  border-top: 1px solid rgba(149,255,180,.08); font: 10px "Cascadia Mono", monospace; letter-spacing: 1px;
+  border-top: 1px solid rgba(149,255,180,.08); font: 12px "Cascadia Mono", monospace; letter-spacing: 1px;
 }
 .footer-state { display: flex; align-items: center; gap: 8px; }
 .footer-state i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
@@ -85,7 +95,7 @@ code, pre { font-family: "Cascadia Mono", Consolas, monospace; }
 .app-main .timeline-item-title { color: var(--green) !important; }
 .app-main .experience-section { border-left-color: rgba(131,245,167,.22); margin-left: 18px; }
 .app-main .experience-entry::before { background: var(--green); border-color: var(--green); box-shadow: 0 0 14px rgba(131,245,167,.45); }
-.app-main .position-header h3 { font-size: 17px; color: var(--text); }
+.app-main .position-header h3 { font-size: 19px; color: var(--text); }
 .app-main .position-header span { color: var(--green); font-family: "Cascadia Mono", monospace; }
 .app-main .experience-entry strong { color: #d3ddd6; }
 .app-main .experience-entry li { color: #afbbb3; margin: 7px 0; }
@@ -118,7 +128,7 @@ code, pre { font-family: "Cascadia Mono", Consolas, monospace; }
 .app-main .bodyy h5 { color: #b8c4bc; line-height: 1.8; font-weight: 400; }
 .app-main .bodyy h5 b { color: var(--green); }
 .app-main .map-container { border: 1px solid var(--line) !important; border-radius: 4px !important; filter: grayscale(.7) invert(.9) hue-rotate(145deg); }
-.app-main .mail { color: #b9c5bd; font-family: "Cascadia Mono", monospace; }
+.app-main .mail { color: #b9c5bd; font-family: "Cascadia Mono", monospace; font-size: 1.05rem; }
 .app-main .contact-icons-container a { color: #98a69e; }
 .app-main .facebook-icon:hover, .app-main .instagram-icon:hover, .app-main .linkedin-icon:hover, .app-main .github-icon:hover { color: var(--green) !important; }
 
