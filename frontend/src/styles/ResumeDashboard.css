@@ -13,6 +13,12 @@
 }
 
 .dashboard-tabs {
+  position: sticky;
+  top: 88px;
+  align-self: start;
+  height: fit-content;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
   border-right: 1px solid rgba(149,255,180,.11);
   background: rgba(5,8,10,.72);
   padding: 18px 12px;
@@ -61,6 +67,17 @@
 .dashboard-title h2 { margin: 7px 0 0; font-size: 30px; line-height: 1; }
 .live-indicator { display: flex; align-items: center; gap: 8px; color: #748278; font: 11px "Cascadia Mono", monospace; }
 .live-indicator i { width: 6px; height: 6px; border-radius: 50%; background: #83f5a7; box-shadow: 0 0 10px #83f5a7; }
+.dashboard-page-section { scroll-margin-top: 96px; margin-bottom: 34px; }
+.dashboard-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-bottom: 1px solid rgba(149,255,180,.10);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+}
+.dashboard-section-heading span { color: #83f5a7; font: 700 11px "Cascadia Mono", monospace; letter-spacing: 1.2px; }
+.dashboard-section-heading h2 { margin: 0; color: #edf4ef; font-size: 24px; line-height: 1.2; }
 
 .tools-slider {
   height: 48px;
@@ -103,6 +120,7 @@
 
 .dashboard-grid { display: grid; gap: 14px; }
 .overview-grid { grid-template-columns: repeat(6, 1fr); }
+.overview-grid > .dash-card[id] { scroll-margin-top: 96px; }
 .dash-card, .job-card, .degree-card, .course-card, .research-main, .repository-card, .knowledge-card, .technical-card, .achievement-card {
   border: 1px solid rgba(149,255,180,.11);
   background: rgba(11,16,19,.78);
@@ -214,7 +232,7 @@
 .ec-certification-content { margin-top: 14px; }
 .ec-certificate-frame { width: 220px; margin-top: 14px; }
 .overview-knowledge-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-.overview-knowledge-card .overview-knowledge-grid span {
+.overview-knowledge-grid span {
   --area-color: #83f5a7;
   --box-shade: #70e58f;
   color: var(--area-color);
@@ -224,11 +242,11 @@
   text-shadow: 0 0 6px color-mix(in srgb, var(--area-color) 35%, transparent);
   transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease, text-shadow .18s ease;
 }
-.overview-knowledge-card .overview-knowledge-grid span:nth-child(5n + 2) { --box-shade: #79e998; }
-.overview-knowledge-card .overview-knowledge-grid span:nth-child(5n + 3) { --box-shade: #82eda1; }
-.overview-knowledge-card .overview-knowledge-grid span:nth-child(5n + 4) { --box-shade: #8bf1aa; }
-.overview-knowledge-card .overview-knowledge-grid span:nth-child(5n) { --box-shade: #94f5b3; }
-.overview-knowledge-card .overview-knowledge-grid span:hover {
+.overview-knowledge-grid span:nth-child(5n + 2) { --box-shade: #79e998; }
+.overview-knowledge-grid span:nth-child(5n + 3) { --box-shade: #82eda1; }
+.overview-knowledge-grid span:nth-child(5n + 4) { --box-shade: #8bf1aa; }
+.overview-knowledge-grid span:nth-child(5n) { --box-shade: #94f5b3; }
+.overview-knowledge-grid span:hover {
   transform: translateY(-2px);
   border-color: var(--box-shade);
   background: color-mix(in srgb, var(--box-shade) 12%, transparent);
@@ -350,9 +368,28 @@
 .platform-details span { color: #718078; font-size: 12px; margin-top: 5px; }
 .platforms-card a:hover strong { color: #83f5a7; }
 
-.experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.experience-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
 .job-card { position: relative; min-height: 300px; padding: 20px 20px 18px 52px; overflow: hidden; }
 .job-index { position: absolute; left: 0; top: 0; bottom: 0; width: 38px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); border-right: 1px solid rgba(149,255,180,.09); color: #83f5a7; background: rgba(131,245,167,.025); font: 700 11px "Cascadia Mono", monospace; }
+.job-visual { height: 140px; margin-bottom: 16px; overflow: hidden; border: 1px solid rgba(149,255,180,.10); background: rgba(255,255,255,.025); }
+.job-visual img { display: block; width: 100%; height: 100%; }
+.job-visual.photo img { object-fit: cover; object-position: center 45%; }
+.job-visual.logo { display: grid; place-items: center; }
+.job-visual.logo img { object-fit: contain; padding: 20px; background: rgba(255,255,255,.96); }
+.job-visual.logo span { color: #83f5a7; font: 700 22px "Cascadia Mono", monospace; }
+.job-card.featured-job { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(260px, .75fr) minmax(0, 1.65fr); grid-template-areas: "visual details"; gap: 32px; align-items: center; padding: 24px 28px 24px 52px; }
+.job-card.featured-job.photo-right { grid-template-columns: minmax(0, 1.65fr) minmax(260px, .75fr); grid-template-areas: "details visual"; }
+.job-card.featured-job .job-visual.photo { grid-area: visual; width: 100%; max-width: 350px; height: auto; aspect-ratio: 3 / 4; justify-self: center; margin: 0; border: 2px solid rgba(131,245,167,.42); border-radius: 48% 52% 56% 44% / 43% 46% 54% 57%; box-shadow: 0 0 34px rgba(131,245,167,.13); }
+.job-card.featured-job .job-visual.photo img { object-position: center; }
+.job-card.featured-job .job-details { grid-area: details; min-width: 0; }
+.job-card.featured-job ul { min-height: 0; }
+.job-card.compact-job { grid-column: span 2; min-height: 0; padding: 16px; }
+.job-card.compact-job .job-index { left: auto; right: 12px; top: 12px; bottom: auto; width: auto; border: 0; background: transparent; writing-mode: horizontal-tb; transform: none; }
+.job-card.compact-job .job-visual.logo { width: 62px; height: 62px; margin: 0 0 12px; border-radius: 50%; background: #fff; }
+.job-card.compact-job .job-visual.logo img { padding: 9px; background: transparent; object-fit: contain; }
+.job-card.compact-job header { display: block; }
+.job-card.compact-job header > span { display: block; margin-top: 8px; white-space: normal; }
+.job-card.compact-job ul { min-height: 0; padding-left: 15px; font-size: 12px; line-height: 1.55; }
 .job-card header { display: flex; justify-content: space-between; gap: 12px; }
 .job-card header h3 { margin: 0; font-size: 17px; }
 .job-card header p { margin: 5px 0 0; color: #83f5a7; font-size: 13px; }
@@ -366,20 +403,45 @@
 .education-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(320px, 1.15fr); gap: 14px; }
 .degree-column { display: grid; gap: 10px; }
 .degree-card { min-height: 150px; padding: 20px; position: relative; }
+.degree-heading { display: flex; align-items: flex-start; gap: 14px; }
+.degree-logo { width: 64px; height: 64px; flex: 0 0 64px; object-fit: contain; padding: 4px; border: 1px solid rgba(149,255,180,.14); border-radius: 4px; background: #fff; }
+.degree-info { min-width: 0; }
+.degree-card.course-selectable { cursor: pointer; transition: background .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.degree-card.course-selectable:hover,
+.degree-card.course-selectable.active { border-color: rgba(131,245,167,.42); background: rgba(131,245,167,.045); }
+.degree-card.course-selectable:focus-visible { outline: 2px solid #83f5a7; outline-offset: 2px; }
+.degree-card.course-selectable .degree-year,
+.degree-card.course-selectable .degree-info h3,
+.degree-card.course-selectable .degree-info p { transition: color .2s ease, text-shadow .2s ease; }
+.degree-card.course-selectable:hover .degree-year,
+.degree-card.course-selectable.active .degree-year,
+.degree-card.course-selectable:hover .degree-info h3,
+.degree-card.course-selectable.active .degree-info h3 { color: #b7ffc9; text-shadow: 0 0 12px rgba(131,245,167,.55); }
+.degree-card.course-selectable:hover .degree-info p,
+.degree-card.course-selectable.active .degree-info p { color: #83f5a7; text-shadow: 0 0 10px rgba(131,245,167,.45); }
 .degree-card.current { border-left: 2px solid #83f5a7; }
 .degree-year { color: #83f5a7; font: 700 11px "Cascadia Mono", monospace; }
 .degree-card h3 { max-width: 390px; margin: 12px 0 7px; font-size: 18px; }
 .degree-card p { color: #98a69e; margin: 0; font-size: 14px; }
 .degree-card.compact { min-height: 106px; }
+.degree-card.compact.with-score { min-height: 150px; }
 .degree-card.compact p strong { color: #83f5a7; display: block; margin-top: 8px; }
+.education-honor { margin-top: 8px; color: #83f5a7; font-size: 12px; }
 .cgpa { position: absolute; right: 18px; bottom: 18px; color: #718078; font-size: 12px; }
-.cgpa strong { color: #83f5a7; font-size: 26px; }
+.cgpa strong { color: #83f5a7; font-size: 12px; font-weight: 700; }
 .course-card { padding: 20px; }
 .course-list { margin-top: 14px; }
-.course-list div { min-height: 36px; display: grid; grid-template-columns: 66px 1fr 48px; align-items: center; border-bottom: 1px solid rgba(149,255,180,.07); font-size: 12px; }
+.course-list div { min-height: 36px; display: grid; grid-template-columns: 66px 1fr 48px; align-items: center; border-bottom: 1px solid rgba(149,255,180,.07); font-size: 12px; transition: background .18s ease; }
+.course-list div.no-grade { grid-template-columns: 66px 1fr; }
+.course-list div:hover { background: rgba(131,245,167,.045); }
+.course-list div:hover span,
+.course-list div:hover strong,
+.course-list div:hover b { color: #b7ffc9; text-shadow: 0 0 10px rgba(131,245,167,.48); }
 .course-list span { color: #83f5a7; font-family: "Cascadia Mono", monospace; }
 .course-list strong { color: #aab6ae; font-weight: 500; }
 .course-list b { color: #83f5a7; text-align: right; }
+.course-source { display: inline-block; margin-top: 16px; color: #83f5a7; font-size: 12px; text-decoration: none; }
+.course-source:hover { text-decoration: underline; }
 
 .research-layout { display: grid; gap: 14px; }
 .research-main { display: grid; grid-template-columns: 220px 1fr; min-height: 280px; overflow: hidden; }
@@ -393,28 +455,63 @@
 .repository-card strong { color: #edf4ef; }
 .repository-card b { color: #83f5a7; font: 11px "Cascadia Mono", monospace; }
 
-.skills-layout { display: grid; grid-template-columns: .95fr 1.05fr; gap: 14px; }
+.experience-skills-layout { display: grid; gap: 14px; }
 .knowledge-card, .technical-card { padding: 20px; }
-.knowledge-grid { display: grid; gap: 7px; margin-top: 16px; }
+.knowledge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px; margin-top: 16px; }
 .knowledge-grid span { min-height: 42px; display: flex; align-items: center; border: 1px solid rgba(149,255,180,.08); color: #abb7af; background: rgba(255,255,255,.012); padding: 8px 12px; font-size: 13px; }
-.skill-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
-.skill-list article { min-height: 82px; border: 1px solid rgba(149,255,180,.08); padding: 12px; }
-.skill-list h3 { margin: 0 0 7px; color: #83f5a7; font-size: 13px; }
-.skill-list p { margin: 0; color: #98a69e; font-size: 11px; line-height: 1.55; }
+.experience-knowledge-card,
+.experience-technical-card { padding: 22px; }
+.knowledge-bullet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2px 22px; margin: 16px 0 0; padding: 0; list-style: none; }
+.knowledge-bullet-grid li { position: relative; padding: 9px 8px 9px 20px; border-bottom: 1px solid rgba(149,255,180,.07); color: #aab6ae; font-size: 13px; line-height: 1.5; transition: color .18s ease, text-shadow .18s ease, border-color .18s ease; }
+.knowledge-bullet-grid li::before { position: absolute; left: 3px; top: 16px; width: 6px; height: 6px; border-radius: 50%; background: #83f5a7; box-shadow: 0 0 8px rgba(131,245,167,.45); content: ""; }
+.knowledge-bullet-grid li:hover { color: #b7ffc9; border-bottom-color: rgba(131,245,167,.32); text-shadow: 0 0 10px rgba(131,245,167,.38); }
+.skills-chart-summary { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: 24px; padding: 18px 0 22px; border-bottom: 1px solid rgba(149,255,180,.10); }
+.skills-donut { position: relative; width: 150px; aspect-ratio: 1; margin: 0 auto; }
+.skills-donut svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.skills-donut-track,
+.skills-donut-segment { fill: none; stroke-width: 11; }
+.skills-donut-track { stroke: rgba(149,255,180,.10); }
+.skills-donut-segment { stroke-linecap: round; transition: filter .2s ease, opacity .2s ease; }
+.skills-donut:hover .skills-donut-segment { filter: drop-shadow(0 0 4px currentColor); opacity: .92; }
+.skills-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.skills-donut-center strong { color: #e7fff0; font: 700 28px "Cascadia Mono", monospace; text-shadow: 0 0 14px rgba(131,245,167,.35); }
+.skills-donut-center span { margin-top: 2px; color: #83f5a7; font: 700 9px "Cascadia Mono", monospace; letter-spacing: 1.5px; }
+.skills-chart-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+.skills-chart-legend-item { min-width: 0; display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 34px; border-bottom: 1px solid rgba(149,255,180,.06); color: #9eaca3; font-size: 12px; transition: color .18s ease, text-shadow .18s ease; }
+.skills-chart-legend-item:hover { color: #d7ffe2; text-shadow: 0 0 9px rgba(131,245,167,.45); }
+.skills-chart-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--category-color); box-shadow: 0 0 8px var(--category-color); }
+.skills-chart-legend-item strong { color: #d5e7db; font: 700 11px "Cascadia Mono", monospace; }
+.technical-skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.technical-skill-group { min-width: 0; padding: 14px; border: 1px solid rgba(149,255,180,.10); border-left: 2px solid var(--group-color); border-radius: 4px; background: linear-gradient(135deg, color-mix(in srgb, var(--group-color) 7%, transparent), rgba(255,255,255,.008) 62%); transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.technical-skill-group:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--group-color) 48%, transparent); box-shadow: 0 0 16px color-mix(in srgb, var(--group-color) 12%, transparent); }
+.technical-skill-group header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+.technical-skill-group h3 { margin: 0; color: #e2eee6; font: 700 13px "Cascadia Mono", monospace; }
+.technical-skill-group header > span { color: var(--group-color); font: 700 10px "Cascadia Mono", monospace; }
+.technical-skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.technical-skill-tags span { border: 1px solid color-mix(in srgb, var(--skill-color) 42%, transparent); border-radius: 3px; padding: 5px 8px; color: color-mix(in srgb, var(--skill-color) 82%, #fff); background: color-mix(in srgb, var(--skill-color) 9%, transparent); font: 11px "Cascadia Mono", monospace; transition: background .18s ease, color .18s ease, box-shadow .18s ease; }
+.technical-skill-tags span:hover { color: #080b0e; background: var(--skill-color); box-shadow: 0 0 12px color-mix(in srgb, var(--skill-color) 45%, transparent); }
 
 .achievement-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .achievement-card { overflow: hidden; }
 .achievement-photo { height: 180px; position: relative; border-bottom: 1px solid rgba(149,255,180,.10); }
 .achievement-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72) contrast(1.04); }
+.achievement-card:nth-child(2) .achievement-photo img { object-position: center 5%; }
+.achievement-card:nth-child(4) .achievement-photo img { object-fit: contain; background: #fff; filter: none; }
 .achievement-photo span { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; display: grid; place-items: center; background: #080b0e; color: #83f5a7; border: 1px solid rgba(131,245,167,.25); font: 700 11px "Cascadia Mono", monospace; }
 .achievement-copy { min-height: 150px; padding: 16px; }
 .achievement-copy b { color: #83f5a7; font: 700 11px "Cascadia Mono", monospace; text-transform: uppercase; }
 .achievement-copy h3 { margin: 10px 0 8px; font-size: 15px; line-height: 1.45; }
 .achievement-copy p { color: #7f8d84; font-size: 12px; }
+.achievement-link { display: inline-block; margin-top: 8px; color: #83f5a7; font-size: 12px; text-decoration: none; }
+.achievement-link:hover { text-decoration: underline; }
 
 @media (max-width: 1050px) {
   .resume-dashboard { grid-template-columns: 190px minmax(0,1fr); }
   .dashboard-content { padding: 22px; }
+  .experience-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .job-card.compact-job { grid-column: span 2; }
+  .job-card.featured-job { grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr); gap: 20px; }
+  .job-card.featured-job.photo-right { grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr); }
   .achievement-grid { grid-template-columns: repeat(2, 1fr); }
   .education-layout { grid-template-columns: 1fr; }
   .course-card { max-height: none; }
@@ -422,7 +519,7 @@
 
 @media (max-width: 760px) {
   .resume-dashboard { grid-template-columns: 1fr; }
-  .dashboard-tabs { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(149,255,180,.11); padding: 8px; }
+  .dashboard-tabs { top: 58px; z-index: 5; display: flex; max-height: none; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(149,255,180,.11); padding: 8px; }
   .dashboard-tabs button { min-width: 130px; min-height: 48px; border-left: 0; border-bottom: 2px solid transparent; }
   .dashboard-tabs button.active { border-bottom-color: #83f5a7; }
   .dashboard-content { padding: 18px 14px 28px; }
@@ -435,8 +532,17 @@
   .metric-card { grid-column: span 1; }
   .platforms-card { grid-template-columns: 1fr; gap: 8px; }
   .platforms-card a { border-left: 0; border-top: 1px solid rgba(149,255,180,.08); padding-left: 0; }
-  .experience-grid, .skills-layout, .education-layout { grid-template-columns: 1fr; }
+  .experience-grid, .experience-skills-layout, .education-layout { grid-template-columns: 1fr; }
+  .skills-chart-summary { grid-template-columns: 130px minmax(0, 1fr); gap: 14px; }
+  .skills-donut { width: 124px; }
+  .skills-chart-legend { grid-template-columns: 1fr; }
+  .technical-skill-groups { grid-template-columns: 1fr; }
+  .knowledge-bullet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
   .job-card { min-height: 0; }
+  .job-card.compact-job { grid-column: 1 / -1; }
+  .job-card.featured-job,
+  .job-card.featured-job.photo-right { grid-template-columns: 1fr; grid-template-areas: "visual" "details"; gap: 20px; padding: 20px 18px 20px 48px; }
+  .job-card.featured-job .job-visual.photo { max-width: 280px; }
   .job-card header { flex-direction: column; }
   .research-main { grid-template-columns: 1fr; }
   .research-image { min-height: 220px; height: 220px; border-right: 0; border-bottom: 1px solid rgba(149,255,180,.10); }
@@ -457,7 +563,9 @@
   .certificate-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exp-timeline-list, .overview-skills-grid { grid-template-columns: 1fr; }
   .metric-card { min-height: 96px; }
-  .skill-list { grid-template-columns: 1fr; }
+  .skills-chart-summary { grid-template-columns: 1fr; }
+  .skills-chart-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .knowledge-bullet-grid { grid-template-columns: 1fr; }
   .achievement-grid { grid-template-columns: 1fr; }
   .achievement-photo { height: 210px; }
   .course-list div { grid-template-columns: 56px 1fr 44px; }

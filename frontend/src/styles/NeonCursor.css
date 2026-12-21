@@ -1,0 +1,20 @@
+.neon-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .neon-cursor-canvas { display: block; }
+  #root,
+  #root * { cursor: none !important; }
+  #root input,
+  #root textarea,
+  #root [contenteditable="true"],
+  #root [role="textbox"] { cursor: text !important; }
+  #root select { cursor: auto !important; }
+}

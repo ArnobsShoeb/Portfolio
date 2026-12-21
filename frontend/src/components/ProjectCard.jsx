@@ -1,18 +1,23 @@
 import { Col } from "react-bootstrap";
 
-export default function ProjectCard({ title, description, code, index }) {
+export default function ProjectCard({ category, title, description, technologies, image, imageAlt, link, index }) {
   return (
-    <Col lg={4} md={6} xs={12} className="project-column">
+    <Col xs={12} className="project-column">
       <article className="project-card" data-aos="fade-up">
-        <div className="project-scan">
-          <span>{index}</span>
-          <div className="project-grid" />
-        </div>
-        <div className="project-content">
-          <p>{code}</p>
-          <h3>{title}</h3>
-          <span>{description}</span>
-          <div className="project-status"><i /> ARCHIVE</div>
+        <h3 className="project-category">{category}</h3>
+        <div className="project-details">
+          <div className={`project-scan project-scan-${index}`}>
+            <img src={image} alt={imageAlt} />
+            <span>{index}</span>
+          </div>
+          <div className="project-content">
+            <p className="project-name">{title}</p>
+            <div className="project-description">{description}</div>
+            <div className="project-technologies">
+              {technologies.map((technology) => <span key={technology}>{technology}</span>)}
+            </div>
+            {link && <a className="project-link" href={link} target="_blank" rel="noreferrer">View on GitHub</a>}
+          </div>
         </div>
       </article>
     </Col>

@@ -1,17 +1,22 @@
+import { useEffect } from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import { Link, useLocation } from "react-router-dom";
 import "../styles/Navbar.css";
 
 const items = [
-  { path: "/", label: "Resume" },
-  { path: "/home", label: "Overview" },
-  { path: "/about", label: "Identity" },
-  { path: "/projects", label: "Projects" },
+  { path: "/", label: "Overview" },
+  { path: "/projects", label: "Project" },
+  { path: "/experience", label: "Experience" },
+  { path: "/resume", label: "Resume" },
   { path: "/contact", label: "Contact" },
 ];
 
 export default function NavigationBar() {
   const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   return (
     <Navbar collapseOnSelect expand="lg" sticky="top" className="custom-navbar">

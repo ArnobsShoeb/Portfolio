@@ -3,10 +3,12 @@ import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import NavigationBar from "./components/Navbar";
 import Footer from "./components/Footer";
+import NeonCursor from "./components/NeonCursor";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
+import Resume from "./pages/Resume";
 import ResumeDashboard from "./pages/ResumeDashboard";
 
 function App() {
@@ -76,23 +78,28 @@ function App() {
 
   return (
     <Router>
-      <div className="app-shell" ref={appShellRef}>
-        <canvas className="matrix-background" ref={matrixCanvasRef} aria-hidden="true" />
-        <NavigationBar />
-        <div className="portfolio-frame">
-          <Header />
-          <main className="app-main cyber-panel">
-          <Routes>
-            <Route path="/" element={<ResumeDashboard />} />
-            <Route path="/home" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-          </main>
+      <>
+        <NeonCursor />
+        <div className="app-shell" ref={appShellRef}>
+          <canvas className="matrix-background" ref={matrixCanvasRef} aria-hidden="true" />
+          <NavigationBar />
+          <div className="portfolio-frame">
+            <Header />
+            <main className="app-main cyber-panel">
+              <Routes>
+                <Route path="/" element={<ResumeDashboard view="overview" key="overview" />} />
+                <Route path="/home" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/experience" element={<ResumeDashboard view="experience" key="experience" />} />
+                <Route path="/resume" element={<Resume />} />
+                <Route path="/contact" element={<Contact />} />
+              </Routes>
+            </main>
+          </div>
+          <Footer />
         </div>
-        <Footer />
-      </div>
+      </>
     </Router>
   );
 }
