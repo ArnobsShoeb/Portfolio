@@ -1,18 +1,24 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.087ba77b.css",
-    "main.js": "/Portfolio/static/js/main.4384768d.js",
+    "main.css": "/Portfolio/static/css/main.1d8e2f61.css",
+    "main.js": "/Portfolio/static/js/main.18f122e8.js",
     "static/js/453.d7446e4a.chunk.js": "/Portfolio/static/js/453.d7446e4a.chunk.js",
     "static/media/soccerbot.jpg": "/Portfolio/static/media/soccerbot.0818758d87e8b115b78d.jpg",
     "static/media/IMG_8622.jpg": "/Portfolio/static/media/IMG_8622.92d9a424067aa55ac495.jpg",
     "static/media/ic5.jpg": "/Portfolio/static/media/ic5.211be8fc2b8a7ecc0113.jpg",
     "static/media/urc.jpg": "/Portfolio/static/media/urc.13d731120863f8d891f9.jpg",
+    "static/media/Fiber.jpg": "/Portfolio/static/media/Fiber.f194cc34680af86200a4.jpg",
+    "static/media/simple network.jpg": "/Portfolio/static/media/simple network.22f8c3564fdbda900d38.jpg",
     "static/media/thesis.jpg": "/Portfolio/static/media/thesis.af53706a7686ae9fbe86.jpg",
+    "static/media/akash.jpg": "/Portfolio/static/media/akash.d42d002db34c6f0341ea.jpg",
     "static/media/ITNjpg.jpg": "/Portfolio/static/media/ITNjpg.a75522e2f4a642e20717.jpg",
     "static/media/SRWE.jpg": "/Portfolio/static/media/SRWE.a5bdc52e7ec55046a7c9.jpg",
+    "static/media/cyber-invasion-25.jpg": "/Portfolio/static/media/cyber-invasion-25.5e29539bf6176889648a.jpg",
     "static/media/ec counsil.jpg": "/Portfolio/static/media/ec counsil.169d324a0870e7c4f9be.jpg",
+    "static/media/banglagig.jpg": "/Portfolio/static/media/banglagig.2f2d58287f2be7c5d4f1.jpg",
     "static/media/ENSA.jpg": "/Portfolio/static/media/ENSA.6cd49b6c5dedf665126d.jpg",
     "static/media/cantonmentpublic.jpg": "/Portfolio/static/media/cantonmentpublic.063bea6fa8fe28b1ba2e.jpg",
+    "static/media/Corporate S Bold.otf": "/Portfolio/static/media/Corporate S Bold.032ac4dd7eb078066f91.otf",
     "static/media/Corporate S Light Regular.otf": "/Portfolio/static/media/Corporate S Light Regular.cbf000ec014e7011298a.otf",
     "static/media/Uni of Dhaka.jpg": "/Portfolio/static/media/Uni of Dhaka.5f086969ed44583fee2d.jpg",
     "static/media/ccna.jpg": "/Portfolio/static/media/ccna.af2493598be40522df34.jpg",
@@ -20,15 +26,16 @@
     "static/media/Robotics club.jpg": "/Portfolio/static/media/Robotics club.5631f3d911a4e76351c3.jpg",
     "static/media/bracu_mongol_tori_logo.jpg": "/Portfolio/static/media/bracu_mongol_tori_logo.140a69c53fe56c02bb2c.jpg",
     "static/media/akash_digital_tv_logo.jpg": "/Portfolio/static/media/akash_digital_tv_logo.89d3f4bd36f9bd6aef69.jpg",
+    "static/media/WPOC.png": "/Portfolio/static/media/WPOC.fe7ed7d36cbb4df6ebbe.png",
     "static/media/fiberathomelimited_logo.jpg": "/Portfolio/static/media/fiberathomelimited_logo.c6476d7147e7a34237d8.jpg",
     "static/media/bitencryptit.jpg": "/Portfolio/static/media/bitencryptit.ada0198e1f98f9975359.jpg",
     "index.html": "/Portfolio/index.html",
-    "main.087ba77b.css.map": "/Portfolio/static/css/main.087ba77b.css.map",
-    "main.4384768d.js.map": "/Portfolio/static/js/main.4384768d.js.map",
+    "main.1d8e2f61.css.map": "/Portfolio/static/css/main.1d8e2f61.css.map",
+    "main.18f122e8.js.map": "/Portfolio/static/js/main.18f122e8.js.map",
     "453.d7446e4a.chunk.js.map": "/Portfolio/static/js/453.d7446e4a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.087ba77b.css",
-    "static/js/main.4384768d.js"
+    "static/css/main.1d8e2f61.css",
+    "static/js/main.18f122e8.js"
   ]
 }
