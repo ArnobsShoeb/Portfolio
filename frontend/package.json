@@ -47,13 +47,11 @@
   },
 
   "scripts": {
-
     "predeploy": "npm run build",
-
     "deploy": "gh-pages -d build",
-
+    "prestart": "node scripts/copy-pdf-worker.js",
     "start": "react-scripts start",
-
+    "prebuild": "node scripts/copy-pdf-worker.js",
     "build": "react-scripts build",
 
     "test": "react-scripts test",
