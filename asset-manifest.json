@@ -1,12 +1,11 @@
 {
   "files": {
     "main.css": "/Portfolio/static/css/main.63cb2076.css",
-    "main.js": "/Portfolio/static/js/main.866a7539.js",
+    "main.js": "/Portfolio/static/js/main.58b787b6.js",
     "static/js/453.8701dc61.chunk.js": "/Portfolio/static/js/453.8701dc61.chunk.js",
     "static/media/soccerbot.jpg": "/Portfolio/static/media/soccerbot.0818758d87e8b115b78d.jpg",
     "static/media/IMG_8622.jpg": "/Portfolio/static/media/IMG_8622.92d9a424067aa55ac495.jpg",
     "static/media/ic5.jpg": "/Portfolio/static/media/ic5.211be8fc2b8a7ecc0113.jpg",
-    "static/media/pdf.worker.min.js": "/Portfolio/static/media/pdf.worker.min.b78b0a634fa68ce241e2.js",
     "static/media/urc.jpg": "/Portfolio/static/media/urc.13d731120863f8d891f9.jpg",
     "static/media/Fiber.jpg": "/Portfolio/static/media/Fiber.f194cc34680af86200a4.jpg",
     "static/media/simple network.jpg": "/Portfolio/static/media/simple network.22f8c3564fdbda900d38.jpg",
@@ -31,11 +30,11 @@
     "static/media/bitencryptit.jpg": "/Portfolio/static/media/bitencryptit.ada0198e1f98f9975359.jpg",
     "index.html": "/Portfolio/index.html",
     "main.63cb2076.css.map": "/Portfolio/static/css/main.63cb2076.css.map",
-    "main.866a7539.js.map": "/Portfolio/static/js/main.866a7539.js.map",
+    "main.58b787b6.js.map": "/Portfolio/static/js/main.58b787b6.js.map",
     "453.8701dc61.chunk.js.map": "/Portfolio/static/js/453.8701dc61.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.63cb2076.css",
-    "static/js/main.866a7539.js"
+    "static/js/main.58b787b6.js"
   ]
 }
